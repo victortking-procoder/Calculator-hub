@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Age Calculator — Calculate Your Exact Age Online | Calculator Hub</title>
+  <meta name="description" content="Free Age Calculator. Enter your date of birth to instantly find your exact age in years, months, days, hours, and minutes. Fast and accurate." />
+  <link rel="canonical" href="https://yourcalculatorhub.com/age.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Age Calculator",
+    "url": "https://yourcalculatorhub.com/age.html",
+    "applicationCategory": "UtilityApplication",
+    "description": "Calculate your exact age in years, months, and days from your date of birth."
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="ad-banner-top"><!-- ADSTERRA BANNER SCRIPT HERE --></div>
+
+  <header class="site-header">
+    <div class="inner">
+      <a href="index.html" class="logo">Calc<span>Hub</span></a>
+      <nav class="site-nav">
+        <a href="bmi.html">BMI</a>
+        <a href="age.html">Age</a>
+        <a href="percentage.html">%</a>
+        <a href="loan.html">Loan</a>
+        <a href="tip.html">Tip</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <div class="inner">
+      <p class="breadcrumb"><a href="index.html">Home</a> › Age Calculator</p>
+      <h1>🎂 Age Calculator</h1>
+      <p>Your exact age in years, months, days — and more</p>
+    </div>
+  </div>
+
+  <main class="main">
+
+    <div class="calc-box">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="dob">Date of Birth</label>
+          <input type="date" id="dob" />
+          <div class="field-error" id="err-dob">Please enter a valid date of birth</div>
+        </div>
+        <div class="form-group">
+          <label for="age-at">Calculate age at <span class="hint">(default: today)</span></label>
+          <input type="date" id="age-at" />
+          <div class="field-error" id="err-age-at">Date must be after date of birth</div>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-primary" data-popunder onclick="calculateAge()">Calculate Age</button>
+        <button class="btn btn-secondary" onclick="resetAge()">Reset</button>
+      </div>
+
+      <div class="result-box" id="age-result">
+        <div class="result-label">Your Age</div>
+        <div class="result-value" id="age-main">—</div>
+        <div class="result-meta" id="age-meta"></div>
+        <div class="result-grid" id="age-grid" style="margin-top:20px"></div>
+      </div>
+    </div>
+
+    <div class="ad-native"><!-- ADSTERRA NATIVE SCRIPT HERE --></div>
+
+    <div class="info-section">
+      <h2>How to Use the Age Calculator</h2>
+      <p>Enter your <strong>Date of Birth</strong> in the first field. The "Calculate age at" field defaults to today's date — but you can change it to any future or past date to find your age at that specific moment.</p>
+      <p>Click <strong>Calculate Age</strong> to see your age broken down into years, months, days, total weeks, total days, and even total hours elapsed since your birth.</p>
+      <h2>Why Calculate Your Exact Age?</h2>
+      <p>Beyond birthday curiosity, exact age calculations matter for legal documents, school enrollment cut-off dates, retirement planning, insurance forms, and medical screenings that are tied to specific age milestones. Our calculator handles leap years automatically for precise results.</p>
+    </div>
+
+    <div class="related">
+      <h3>Related Calculators</h3>
+      <div class="related-links">
+        <a href="bmi.html">⚖️ BMI Calculator</a>
+        <a href="percentage.html">📊 Percentage Calculator</a>
+        <a href="loan.html">🏦 Loan / EMI Calculator</a>
+        <a href="tip.html">🍽️ Tip Calculator</a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2025 Calculator Hub · <a href="index.html">All Calculators</a> · <a href="#">Privacy</a></p>
+  </footer>
+
+  <script src="app.js" defer></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      // Default "age at" to today
+      document.getElementById('age-at').value = new Date().toISOString().split('T')[0];
+      const dob = CalcHub.getParam('dob');
+      if (dob) { document.getElementById('dob').value = dob; calculateAge(); }
+    });
+
+    function calculateAge() {
+      const dobEl = document.getElementById('dob');
+      const atEl  = document.getElementById('age-at');
+
+      const dob = new Date(dobEl.value);
+      const at  = atEl.value ? new Date(atEl.value) : new Date();
+
+      // Validate
+      let valid = true;
+      if (!dobEl.value || isNaN(dob.getTime()) || dob > new Date()) {
+        dobEl.classList.add('error');
+        document.getElementById('err-dob').classList.add('show');
+        valid = false;
+      } else {
+        dobEl.classList.remove('error');
+        document.getElementById('err-dob').classList.remove('show');
+      }
+      if (at <= dob) {
+        atEl.classList.add('error');
+        document.getElementById('err-age-at').classList.add('show');
+        valid = false;
+      } else {
+        atEl.classList.remove('error');
+        document.getElementById('err-age-at').classList.remove('show');
+      }
+      if (!valid) return;
+
+      // Calculate
+      let years  = at.getFullYear() - dob.getFullYear();
+      let months = at.getMonth()    - dob.getMonth();
+      let days   = at.getDate()     - dob.getDate();
+
+      if (days < 0) {
+        months--;
+        const lastMonth = new Date(at.getFullYear(), at.getMonth(), 0);
+        days += lastMonth.getDate();
+      }
+      if (months < 0) { years--; months += 12; }
+
+      const msTotal   = at - dob;
+      const totalDays = Math.floor(msTotal / 86400000);
+      const totalWeeks= Math.floor(totalDays / 7);
+      const totalHours= Math.floor(msTotal / 3600000);
+      const nextBday  = nextBirthday(dob, at);
+
+      document.getElementById('age-main').textContent = `${years} yrs`;
+      document.getElementById('age-meta').textContent = `${years} years, ${months} months, and ${days} days old`;
+
+      document.getElementById('age-grid').innerHTML = `
+        <div class="result-item"><div class="rl">Months</div><div class="rv">${months}</div></div>
+        <div class="result-item"><div class="rl">Days</div><div class="rv">${days}</div></div>
+        <div class="result-item"><div class="rl">Total Weeks</div><div class="rv">${CalcHub.fmtNum(totalWeeks, 0)}</div></div>
+        <div class="result-item"><div class="rl">Total Days</div><div class="rv">${CalcHub.fmtNum(totalDays, 0)}</div></div>
+        <div class="result-item"><div class="rl">Total Hours</div><div class="rv">${CalcHub.fmtNum(totalHours, 0)}</div></div>
+        <div class="result-item"><div class="rl">Next Birthday</div><div class="rv">${nextBday}</div></div>
+      `;
+
+      CalcHub.showResult(document.getElementById('age-result'));
+      CalcHub.setParam('dob', dobEl.value);
+    }
+
+    function nextBirthday(dob, now) {
+      const next = new Date(now.getFullYear(), dob.getMonth(), dob.getDate());
+      if (next <= now) next.setFullYear(next.getFullYear() + 1);
+      const diff = Math.round((next - now) / 86400000);
+      return diff === 0 ? 'Today! 🎉' : `in ${diff} days`;
+    }
+
+    function resetAge() {
+      document.getElementById('dob').value = '';
+      document.getElementById('age-at').value = new Date().toISOString().split('T')[0];
+      ['err-dob','err-age-at'].forEach(id => document.getElementById(id).classList.remove('show'));
+      ['dob','age-at'].forEach(id => document.getElementById(id).classList.remove('error'));
+      CalcHub.hideResult(document.getElementById('age-result'));
+    }
+  </script>
+</body>
+</html>

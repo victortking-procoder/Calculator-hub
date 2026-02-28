@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loan & EMI Calculator — Monthly Payment Calculator Online | Calculator Hub</title>
+  <meta name="description" content="Free Loan & EMI Calculator. Enter loan amount, interest rate, and tenure to instantly calculate your monthly EMI, total interest paid, and total repayment amount." />
+  <link rel="canonical" href="https://yourcalculatorhub.com/loan.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Loan EMI Calculator",
+    "url": "https://yourcalculatorhub.com/loan.html",
+    "applicationCategory": "FinanceApplication",
+    "description": "Calculate monthly EMI, total interest, and total repayment for any loan."
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .amort-table-wrap { overflow-x: auto; margin-top: 20px; max-height: 320px; overflow-y: auto; border-radius: 8px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+    thead th { background: var(--ink); color: #fff; padding: 8px 12px; text-align: right; position: sticky; top: 0; }
+    thead th:first-child { text-align: center; }
+    tbody tr:nth-child(even) { background: var(--bg); }
+    tbody td { padding: 7px 12px; text-align: right; border-bottom: 1px solid var(--border); }
+    tbody td:first-child { text-align: center; font-weight: 600; color: var(--ink-light); }
+    .pie-row { display: flex; align-items: center; gap: 16px; margin-top: 16px; flex-wrap: wrap; }
+    .pie-bar { flex: 1; height: 12px; border-radius: 6px; overflow: hidden; display: flex; min-width: 120px; }
+    .pie-bar .p-principal { background: #2E7D5A; }
+    .pie-bar .p-interest  { background: #E8821A; }
+    .pie-legend { display: flex; gap: 16px; font-size: .8rem; }
+    .pie-legend span { display: flex; align-items: center; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  </style>
+</head>
+<body>
+
+  <div class="ad-banner-top"><!-- ADSTERRA BANNER SCRIPT HERE --></div>
+
+  <header class="site-header">
+    <div class="inner">
+      <a href="index.html" class="logo">Calc<span>Hub</span></a>
+      <nav class="site-nav">
+        <a href="bmi.html">BMI</a>
+        <a href="age.html">Age</a>
+        <a href="percentage.html">%</a>
+        <a href="loan.html">Loan</a>
+        <a href="tip.html">Tip</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <div class="inner">
+      <p class="breadcrumb"><a href="index.html">Home</a> › Loan / EMI Calculator</p>
+      <h1>🏦 Loan / EMI Calculator</h1>
+      <p>Monthly payment, total interest &amp; amortization schedule</p>
+    </div>
+  </div>
+
+  <main class="main">
+
+    <div class="calc-box">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="loan-amount">Loan Amount <span class="hint">($)</span></label>
+          <input type="number" id="loan-amount" placeholder="e.g. 10000" min="1" step="any" />
+          <div class="field-error" id="err-loan-amount">Enter a valid loan amount</div>
+        </div>
+        <div class="form-group">
+          <label for="loan-rate">Annual Interest Rate <span class="hint">(%)</span></label>
+          <input type="number" id="loan-rate" placeholder="e.g. 8.5" min="0" max="100" step="any" />
+          <div class="field-error" id="err-loan-rate">Enter a rate between 0 and 100</div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="loan-tenure">Loan Tenure</label>
+          <input type="number" id="loan-tenure" placeholder="e.g. 5" min="1" step="1" />
+          <div class="field-error" id="err-loan-tenure">Enter a valid tenure (≥ 1)</div>
+        </div>
+        <div class="form-group">
+          <label for="loan-tenure-unit">Tenure Unit</label>
+          <select id="loan-tenure-unit">
+            <option value="years">Years</option>
+            <option value="months">Months</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-primary" data-popunder onclick="calculateLoan()">Calculate EMI</button>
+        <button class="btn btn-secondary" onclick="resetLoan()">Reset</button>
+      </div>
+
+      <div class="result-box" id="loan-result">
+        <div class="result-label">Monthly EMI</div>
+        <div class="result-value" id="loan-emi">—</div>
+        <div class="result-grid" id="loan-grid"></div>
+        <div class="pie-row">
+          <div class="pie-bar" id="loan-pie">
+            <div class="p-principal" style="flex:0"></div>
+            <div class="p-interest" style="flex:1"></div>
+          </div>
+          <div class="pie-legend">
+            <span><span class="dot" style="background:#2E7D5A"></span>Principal</span>
+            <span><span class="dot" style="background:#E8821A"></span>Interest</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="amort-wrap" style="display:none">
+        <h3 style="font-family:'Playfair Display',serif; font-size:1rem; margin:24px 0 8px;">Amortization Schedule</h3>
+        <div class="amort-table-wrap">
+          <table>
+            <thead>
+              <tr><th>Month</th><th>EMI</th><th>Principal</th><th>Interest</th><th>Balance</th></tr>
+            </thead>
+            <tbody id="amort-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="ad-native"><!-- ADSTERRA NATIVE SCRIPT HERE --></div>
+
+    <div class="info-section">
+      <h2>What is EMI?</h2>
+      <p>EMI (Equated Monthly Installment) is the fixed monthly amount you pay to repay a loan over its tenure. Each EMI consists of two parts: the <strong>principal</strong> (the original amount borrowed) and the <strong>interest</strong> (the cost of borrowing). In early months, a larger share of your EMI goes toward interest; this gradually shifts toward principal as the loan matures.</p>
+      <h2>EMI Formula</h2>
+      <p>EMI = P × r × (1 + r)ⁿ / ((1 + r)ⁿ − 1), where <strong>P</strong> = principal, <strong>r</strong> = monthly interest rate (annual rate ÷ 12 ÷ 100), and <strong>n</strong> = total number of monthly payments.</p>
+      <h2>How to Use This Calculator</h2>
+      <p>Enter your loan amount, annual interest rate, and tenure (in years or months). Click <strong>Calculate EMI</strong> to see your monthly payment, total interest, total repayment, and a complete month-by-month amortization schedule.</p>
+    </div>
+
+    <div class="related">
+      <h3>Related Calculators</h3>
+      <div class="related-links">
+        <a href="bmi.html">⚖️ BMI Calculator</a>
+        <a href="age.html">🎂 Age Calculator</a>
+        <a href="percentage.html">📊 Percentage Calculator</a>
+        <a href="tip.html">🍽️ Tip Calculator</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2025 Calculator Hub · <a href="index.html">All Calculators</a> · <a href="#">Privacy</a></p>
+  </footer>
+
+  <script src="app.js" defer></script>
+  <script>
+    function calculateLoan() {
+      const { parseNum, validateField, showResult, fmtCurrency, fmtNum } = CalcHub;
+      const amtEl  = document.getElementById('loan-amount');
+      const rateEl = document.getElementById('loan-rate');
+      const tenEl  = document.getElementById('loan-tenure');
+
+      const ok1 = validateField(amtEl,  document.getElementById('err-loan-amount'),  v => parseNum(v) > 0,                         'Enter a valid amount');
+      const ok2 = validateField(rateEl, document.getElementById('err-loan-rate'),     v => parseNum(v) >= 0 && parseNum(v) <= 100, 'Enter rate 0–100');
+      const ok3 = validateField(tenEl,  document.getElementById('err-loan-tenure'),   v => parseNum(v) >= 1,                        'Enter tenure ≥ 1');
+      if (!ok1 || !ok2 || !ok3) return;
+
+      const P = parseNum(amtEl.value);
+      const annualRate = parseNum(rateEl.value);
+      const unit = document.getElementById('loan-tenure-unit').value;
+      const n = unit === 'years' ? parseNum(tenEl.value) * 12 : parseNum(tenEl.value);
+
+      let emi, totalPayment, totalInterest;
+
+      if (annualRate === 0) {
+        emi = P / n;
+        totalPayment = P;
+        totalInterest = 0;
+      } else {
+        const r = annualRate / 12 / 100;
+        emi = P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+        totalPayment = emi * n;
+        totalInterest = totalPayment - P;
+      }
+
+      document.getElementById('loan-emi').textContent = fmtCurrency(emi);
+
+      const pPct = (P / totalPayment) * 100;
+      document.getElementById('loan-grid').innerHTML = `
+        <div class="result-item"><div class="rl">Total Interest</div><div class="rv">${fmtCurrency(totalInterest)}</div></div>
+        <div class="result-item"><div class="rl">Total Repayment</div><div class="rv">${fmtCurrency(totalPayment)}</div></div>
+        <div class="result-item"><div class="rl">Principal %</div><div class="rv">${fmtNum(pPct, 1)}%</div></div>
+        <div class="result-item"><div class="rl">Interest %</div><div class="rv">${fmtNum(100 - pPct, 1)}%</div></div>
+      `;
+
+      // Pie bar
+      const pie = document.getElementById('loan-pie');
+      pie.querySelector('.p-principal').style.flex = pPct;
+      pie.querySelector('.p-interest').style.flex = 100 - pPct;
+
+      showResult(document.getElementById('loan-result'));
+
+      // Amortization
+      buildAmort(P, annualRate, n, emi);
+    }
+
+    function buildAmort(P, annualRate, n, emi) {
+      const { fmtCurrency } = CalcHub;
+      const r = annualRate / 12 / 100;
+      let balance = P;
+      let rows = '';
+
+      for (let i = 1; i <= n; i++) {
+        const interest  = annualRate === 0 ? 0 : balance * r;
+        const principal = emi - interest;
+        balance = Math.max(0, balance - principal);
+        rows += `<tr>
+          <td>${i}</td>
+          <td>${fmtCurrency(emi)}</td>
+          <td>${fmtCurrency(principal)}</td>
+          <td>${fmtCurrency(interest)}</td>
+          <td>${fmtCurrency(balance)}</td>
+        </tr>`;
+      }
+
+      document.getElementById('amort-body').innerHTML = rows;
+      document.getElementById('amort-wrap').style.display = '';
+    }
+
+    function resetLoan() {
+      ['loan-amount','loan-rate','loan-tenure'].forEach(id => {
+        document.getElementById(id).value = '';
+        document.getElementById(id).classList.remove('error');
+      });
+      CalcHub.hideResult(document.getElementById('loan-result'));
+      document.getElementById('amort-wrap').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

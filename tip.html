@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tip Calculator — Split the Bill & Calculate Tips | Calculator Hub</title>
+  <meta name="description" content="Free Tip Calculator. Enter your bill amount, tip percentage, and group size to instantly calculate the tip and per-person share. Perfect for restaurants and group dining." />
+  <link rel="canonical" href="https://yourcalculatorhub.com/tip.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Tip Calculator",
+    "url": "https://yourcalculatorhub.com/tip.html",
+    "applicationCategory": "UtilityApplication",
+    "description": "Calculate the tip and split the bill for any group size instantly."
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .tip-quick { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .tip-quick button {
+      padding: 6px 14px; border: 1.5px solid var(--border); border-radius: 20px;
+      background: var(--bg); font-family: inherit; font-size: .85rem; font-weight: 600;
+      cursor: pointer; transition: all .18s; color: var(--ink);
+    }
+    .tip-quick button.sel { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .tip-quick button:hover:not(.sel) { border-color: var(--accent); color: var(--accent); }
+    .split-row { display: flex; align-items: center; gap: 12px; }
+    .split-row button {
+      width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--border);
+      font-size: 1.2rem; font-weight: 700; background: var(--surface); cursor: pointer;
+      line-height: 1; display: flex; align-items: center; justify-content: center;
+      transition: all .18s;
+    }
+    .split-row button:hover { border-color: var(--accent); color: var(--accent); }
+    .split-count { font-size: 1.3rem; font-weight: 700; min-width: 30px; text-align: center; }
+  </style>
+</head>
+<body>
+
+  <div class="ad-banner-top"><!-- ADSTERRA BANNER SCRIPT HERE --></div>
+
+  <header class="site-header">
+    <div class="inner">
+      <a href="index.html" class="logo">Calc<span>Hub</span></a>
+      <nav class="site-nav">
+        <a href="bmi.html">BMI</a>
+        <a href="age.html">Age</a>
+        <a href="percentage.html">%</a>
+        <a href="loan.html">Loan</a>
+        <a href="tip.html">Tip</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <div class="inner">
+      <p class="breadcrumb"><a href="index.html">Home</a> › Tip Calculator</p>
+      <h1>🍽️ Tip Calculator</h1>
+      <p>Calculate tip &amp; split the bill for any group</p>
+    </div>
+  </div>
+
+  <main class="main">
+
+    <div class="calc-box">
+
+      <div class="form-group">
+        <label for="bill-amount">Bill Amount <span class="hint">($)</span></label>
+        <input type="number" id="bill-amount" placeholder="e.g. 85.50" min="0.01" step="any" oninput="autoCalc()" />
+        <div class="field-error" id="err-bill">Enter a valid bill amount</div>
+      </div>
+
+      <div class="form-group">
+        <label>Tip Percentage</label>
+        <div class="tip-quick">
+          <button onclick="setTip(10)">10%</button>
+          <button onclick="setTip(15)">15%</button>
+          <button class="sel" onclick="setTip(18)">18%</button>
+          <button onclick="setTip(20)">20%</button>
+          <button onclick="setTip(25)">25%</button>
+          <button onclick="setTip(0)">Custom</button>
+        </div>
+        <input type="number" id="tip-pct" value="18" min="0" max="100" step="any" oninput="clearQuick(); autoCalc()" />
+        <div class="field-error" id="err-tip">Enter a tip % between 0 and 100</div>
+      </div>
+
+      <div class="form-group">
+        <label>Split Between</label>
+        <div class="split-row">
+          <button onclick="adjustPeople(-1)">−</button>
+          <span class="split-count" id="people-count">1</span>
+          <button onclick="adjustPeople(1)">+</button>
+          <span style="font-size:.85rem; color:var(--ink-light)">person(s)</span>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-primary" data-popunder onclick="calculateTip()">Calculate</button>
+        <button class="btn btn-secondary" onclick="resetTip()">Reset</button>
+      </div>
+
+      <div class="result-box" id="tip-result">
+        <div class="result-label">Per Person (Total)</div>
+        <div class="result-value" id="tip-per-person">—</div>
+        <div class="result-grid" id="tip-grid"></div>
+      </div>
+    </div>
+
+    <div class="ad-native"><!-- ADSTERRA NATIVE SCRIPT HERE --></div>
+
+    <div class="info-section">
+      <h2>How to Use the Tip Calculator</h2>
+      <p>Enter your <strong>bill total</strong>, choose a quick tip percentage (or enter a custom one), and select how many people are splitting the bill. Results update instantly — no need to press Calculate unless you prefer it.</p>
+      <h2>How Much Should You Tip?</h2>
+      <p><strong>10%</strong> — Acceptable for below-average service or takeout orders. <strong>15%</strong> — Standard for adequate restaurant service. <strong>18–20%</strong> — Expected for good service in the United States. <strong>25%+</strong> — Exceptional service or a personal thank-you. Tipping norms vary by country; in much of Europe and Asia, service charges are often included automatically.</p>
+      <h2>Bill Splitting Tips</h2>
+      <p>Use the + / − buttons to set how many people are dividing the bill. The calculator shows the per-person tip, the per-person bill share, and the combined total — making it easy to settle at the table without any arguments.</p>
+    </div>
+
+    <div class="related">
+      <h3>Related Calculators</h3>
+      <div class="related-links">
+        <a href="bmi.html">⚖️ BMI Calculator</a>
+        <a href="age.html">🎂 Age Calculator</a>
+        <a href="percentage.html">📊 Percentage Calculator</a>
+        <a href="loan.html">🏦 Loan / EMI Calculator</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2025 Calculator Hub · <a href="index.html">All Calculators</a> · <a href="#">Privacy</a></p>
+  </footer>
+
+  <script src="app.js" defer></script>
+  <script>
+    let people = 1;
+    let currentTipPct = 18;
+
+    function adjustPeople(delta) {
+      people = Math.max(1, people + delta);
+      document.getElementById('people-count').textContent = people;
+      autoCalc();
+    }
+
+    function setTip(pct) {
+      currentTipPct = pct;
+      document.getElementById('tip-pct').value = pct;
+      document.querySelectorAll('.tip-quick button').forEach(b => {
+        b.classList.toggle('sel', b.textContent === pct + '%' || (pct === 0 && b.textContent === 'Custom'));
+      });
+      autoCalc();
+    }
+
+    function clearQuick() {
+      document.querySelectorAll('.tip-quick button').forEach(b => b.classList.remove('sel'));
+    }
+
+    function autoCalc() {
+      const bill = parseFloat(document.getElementById('bill-amount').value);
+      const tip  = parseFloat(document.getElementById('tip-pct').value);
+      if (bill > 0 && !isNaN(tip) && tip >= 0) calculateTip();
+    }
+
+    function calculateTip() {
+      const { parseNum, validateField, showResult, fmtCurrency } = CalcHub;
+      const billEl = document.getElementById('bill-amount');
+      const tipEl  = document.getElementById('tip-pct');
+
+      const ok1 = validateField(billEl, document.getElementById('err-bill'), v => parseNum(v) > 0, 'Enter a valid bill amount');
+      const ok2 = validateField(tipEl,  document.getElementById('err-tip'),  v => parseNum(v) >= 0 && parseNum(v) <= 100, 'Enter 0–100');
+      if (!ok1 || !ok2) return;
+
+      const bill     = parseNum(billEl.value);
+      const tipPct   = parseNum(tipEl.value);
+      const tipAmt   = bill * tipPct / 100;
+      const total    = bill + tipAmt;
+      const perPerson= total / people;
+      const tipPer   = tipAmt / people;
+      const billPer  = bill / people;
+
+      document.getElementById('tip-per-person').textContent = fmtCurrency(perPerson);
+      document.getElementById('tip-grid').innerHTML = `
+        <div class="result-item"><div class="rl">Tip Amount</div><div class="rv">${fmtCurrency(tipAmt)}</div></div>
+        <div class="result-item"><div class="rl">Total Bill</div><div class="rv">${fmtCurrency(total)}</div></div>
+        <div class="result-item"><div class="rl">Bill / Person</div><div class="rv">${fmtCurrency(billPer)}</div></div>
+        <div class="result-item"><div class="rl">Tip / Person</div><div class="rv">${fmtCurrency(tipPer)}</div></div>
+      `;
+
+      showResult(document.getElementById('tip-result'));
+    }
+
+    function resetTip() {
+      document.getElementById('bill-amount').value = '';
+      document.getElementById('tip-pct').value = '18';
+      people = 1;
+      document.getElementById('people-count').textContent = 1;
+      setTip(18);
+      CalcHub.hideResult(document.getElementById('tip-result'));
+    }
+  </script>
+</body>
+</html>

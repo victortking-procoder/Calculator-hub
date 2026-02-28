@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMI Calculator — Body Mass Index Calculator Online | Calculator Hub</title>
+  <meta name="description" content="Free BMI Calculator. Enter your height and weight to instantly calculate your Body Mass Index and find out if you're underweight, normal, overweight, or obese." />
+  <link rel="canonical" href="https://yourcalculatorhub.com/bmi.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "BMI Calculator",
+    "url": "https://yourcalculatorhub.com/bmi.html",
+    "applicationCategory": "HealthApplication",
+    "description": "Calculate your Body Mass Index (BMI) for free. Supports both metric and imperial units."
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Top Banner Ad -->
+  <div class="ad-banner-top">
+    <!-- ADSTERRA BANNER SCRIPT HERE -->
+  </div>
+
+  <header class="site-header">
+    <div class="inner">
+      <a href="index.html" class="logo">Calc<span>Hub</span></a>
+      <nav class="site-nav">
+        <a href="bmi.html">BMI</a>
+        <a href="age.html">Age</a>
+        <a href="percentage.html">%</a>
+        <a href="loan.html">Loan</a>
+        <a href="tip.html">Tip</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <div class="inner">
+      <p class="breadcrumb"><a href="index.html">Home</a> › BMI Calculator</p>
+      <h1>⚖️ BMI Calculator</h1>
+      <p>Body Mass Index — metric &amp; imperial, instant results</p>
+    </div>
+  </div>
+
+  <main class="main">
+
+    <div class="calc-box">
+
+      <!-- Unit toggle -->
+      <div class="form-group">
+        <label>Unit System</label>
+        <div class="btn-group">
+          <button class="btn btn-primary" id="btn-metric" onclick="switchUnit('metric')">Metric (kg/cm)</button>
+          <button class="btn btn-secondary" id="btn-imperial" onclick="switchUnit('imperial')">Imperial (lb/in)</button>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <!-- Metric fields -->
+      <div id="metric-fields">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="weight-kg">Weight <span class="hint">(kg)</span></label>
+            <input type="number" id="weight-kg" placeholder="e.g. 70" min="1" max="500" step="0.1" />
+            <div class="field-error" id="err-weight-kg">Please enter a valid weight (1–500 kg)</div>
+          </div>
+          <div class="form-group">
+            <label for="height-cm">Height <span class="hint">(cm)</span></label>
+            <input type="number" id="height-cm" placeholder="e.g. 170" min="50" max="300" step="0.1" />
+            <div class="field-error" id="err-height-cm">Please enter a valid height (50–300 cm)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Imperial fields -->
+      <div id="imperial-fields" style="display:none">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="weight-lb">Weight <span class="hint">(lb)</span></label>
+            <input type="number" id="weight-lb" placeholder="e.g. 154" min="1" max="1100" step="0.1" />
+            <div class="field-error" id="err-weight-lb">Please enter a valid weight (1–1100 lb)</div>
+          </div>
+          <div class="form-group">
+            <label for="height-ft">Height <span class="hint">(ft)</span></label>
+            <input type="number" id="height-ft" placeholder="5" min="1" max="9" step="1" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="height-in">Height extra <span class="hint">(in)</span></label>
+          <input type="number" id="height-in" placeholder="7" min="0" max="11" step="1" />
+          <div class="field-error" id="err-height-imp">Please enter a valid height</div>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-primary" data-popunder onclick="calculateBMI()">Calculate BMI</button>
+        <button class="btn btn-secondary" onclick="resetBMI()">Reset</button>
+      </div>
+
+      <!-- Result -->
+      <div class="result-box" id="bmi-result">
+        <div class="result-label">Your BMI</div>
+        <div class="result-value" id="bmi-value">—</div>
+        <div class="result-meta" id="bmi-category"></div>
+        <div class="bmi-scale" id="bmi-scale-bar" style="margin-top:16px">
+          <span class="bmi-u" title="Underweight (<18.5)"></span>
+          <span class="bmi-n" title="Normal (18.5–24.9)"></span>
+          <span class="bmi-ow" title="Overweight (25–29.9)"></span>
+          <span class="bmi-ob" title="Obese (30–34.9)"></span>
+          <span class="bmi-ob2" title="Obese II (35+)"></span>
+        </div>
+        <div class="result-meta" style="font-size:.75rem;margin-top:6px">
+          <span style="color:#4da6e8">■</span> Underweight &nbsp;
+          <span style="color:#2E7D5A">■</span> Normal &nbsp;
+          <span style="color:#e8b81a">■</span> Overweight &nbsp;
+          <span style="color:#E8821A">■</span> Obese I &nbsp;
+          <span style="color:#D63B3B">■</span> Obese II
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Native Ad (between form & info) -->
+    <div class="ad-native">
+      <!-- ADSTERRA NATIVE SCRIPT HERE -->
+    </div>
+
+    <!-- SEO Info -->
+    <div class="info-section">
+      <h2>What is BMI?</h2>
+      <p>Body Mass Index (BMI) is a simple numerical value calculated from your weight and height. It provides a quick screening indicator of whether a person has a healthy body weight for their height. BMI is widely used by healthcare professionals worldwide as a first-pass health screen.</p>
+      <h2>How to Use This Calculator</h2>
+      <p>Select your preferred unit system (Metric or Imperial), enter your weight and height, then click <strong>Calculate BMI</strong>. Your BMI score and category will appear instantly. No personal data is stored.</p>
+      <h2>BMI Categories (WHO Standard)</h2>
+      <p><strong>Below 18.5</strong> — Underweight. May indicate malnutrition or an underlying health condition.<br />
+         <strong>18.5–24.9</strong> — Normal weight. Associated with the lowest health risk for most adults.<br />
+         <strong>25.0–29.9</strong> — Overweight. Slightly elevated risk for cardiovascular disease.<br />
+         <strong>30.0–34.9</strong> — Obese Class I. Moderate health risk.<br />
+         <strong>35.0+</strong> — Obese Class II/III. High to very high health risk.</p>
+      <p><em>Note: BMI is a general indicator and does not account for muscle mass, age, sex, or ethnicity. Always consult a healthcare professional for a complete health assessment.</em></p>
+    </div>
+
+    <!-- Related -->
+    <div class="related">
+      <h3>Related Calculators</h3>
+      <div class="related-links">
+        <a href="age.html">🎂 Age Calculator</a>
+        <a href="percentage.html">📊 Percentage Calculator</a>
+        <a href="loan.html">🏦 Loan / EMI Calculator</a>
+        <a href="tip.html">🍽️ Tip Calculator</a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2025 Calculator Hub · <a href="index.html">All Calculators</a> · <a href="#">Privacy</a></p>
+  </footer>
+
+  <script src="app.js" defer></script>
+  <script>
+    let currentUnit = 'metric';
+
+    // Pre-fill from URL params
+    window.addEventListener('DOMContentLoaded', () => {
+      const u = CalcHub.getParam('unit');
+      if (u === 'imperial') switchUnit('imperial');
+      const wkg = CalcHub.getParam('wkg'), hcm = CalcHub.getParam('hcm');
+      if (wkg) document.getElementById('weight-kg').value = wkg;
+      if (hcm) document.getElementById('height-cm').value = hcm;
+      if (wkg && hcm) calculateBMI();
+    });
+
+    function switchUnit(unit) {
+      currentUnit = unit;
+      document.getElementById('metric-fields').style.display = unit === 'metric' ? '' : 'none';
+      document.getElementById('imperial-fields').style.display = unit === 'imperial' ? '' : 'none';
+      document.getElementById('btn-metric').className = 'btn ' + (unit === 'metric' ? 'btn-primary' : 'btn-secondary');
+      document.getElementById('btn-imperial').className = 'btn ' + (unit === 'imperial' ? 'btn-primary' : 'btn-secondary');
+      resetBMI();
+    }
+
+    function calculateBMI() {
+      const { parseNum, validateField, showResult, fmtNum } = CalcHub;
+      let weightKg, heightM;
+      let valid = true;
+
+      if (currentUnit === 'metric') {
+        const wEl = document.getElementById('weight-kg');
+        const hEl = document.getElementById('height-cm');
+        valid &= validateField(wEl, document.getElementById('err-weight-kg'), v => parseNum(v) >= 1 && parseNum(v) <= 500, 'Enter weight 1–500 kg');
+        valid &= validateField(hEl, document.getElementById('err-height-cm'), v => parseNum(v) >= 50 && parseNum(v) <= 300, 'Enter height 50–300 cm');
+        if (!valid) return;
+        weightKg = parseNum(wEl.value);
+        heightM = parseNum(hEl.value) / 100;
+      } else {
+        const wEl = document.getElementById('weight-lb');
+        const ftEl = document.getElementById('height-ft');
+        const inEl = document.getElementById('height-in');
+        const lb = parseNum(wEl.value);
+        const ft = parseNum(ftEl.value) || 0;
+        const ins = parseNum(inEl.value) || 0;
+        valid &= validateField(wEl, document.getElementById('err-weight-lb'), v => parseNum(v) >= 1 && parseNum(v) <= 1100, 'Enter weight 1–1100 lb');
+        if (ft < 1 || ft > 9) {
+          document.getElementById('err-height-imp').classList.add('show');
+          valid = false;
+        } else { document.getElementById('err-height-imp').classList.remove('show'); }
+        if (!valid) return;
+        weightKg = lb * 0.453592;
+        heightM = ((ft * 12) + ins) * 0.0254;
+      }
+
+      const bmi = weightKg / (heightM * heightM);
+      const cat = bmiCategory(bmi);
+
+      document.getElementById('bmi-value').textContent = fmtNum(bmi, 1);
+      document.getElementById('bmi-category').innerHTML =
+        `Category: <strong style="color:${cat.color}">${cat.name}</strong><br />${cat.tip}`;
+
+      showResult(document.getElementById('bmi-result'));
+      CalcHub.setParam('unit', currentUnit);
+    }
+
+    function bmiCategory(bmi) {
+      if (bmi < 18.5) return { name: 'Underweight', color: '#4da6e8', tip: 'Consider consulting a doctor about a healthy weight gain plan.' };
+      if (bmi < 25)   return { name: 'Normal Weight', color: '#2E7D5A', tip: 'Great! Maintain your healthy weight with a balanced diet and regular activity.' };
+      if (bmi < 30)   return { name: 'Overweight', color: '#e8b81a', tip: 'Small lifestyle changes — more movement, better nutrition — can help.' };
+      if (bmi < 35)   return { name: 'Obese Class I', color: '#E8821A', tip: 'Talk to a healthcare provider about a personalised weight management plan.' };
+      return { name: 'Obese Class II+', color: '#D63B3B', tip: 'Medical guidance is recommended for safe, sustainable weight management.' };
+    }
+
+    function resetBMI() {
+      ['weight-kg','height-cm','weight-lb','height-ft','height-in'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      ['err-weight-kg','err-height-cm','err-weight-lb','err-height-imp'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('show');
+      });
+      CalcHub.hideResult(document.getElementById('bmi-result'));
+    }
+  </script>
+</body>
+</html>
