@@ -22,7 +22,9 @@
          s.src = 'https://YOUR_ADSTERRA_POPUNDER_URL';
          document.head.appendChild(s);
        ══════════════════════════════════════════ */
-    console.log('[AdHub] Popunder triggered (first Calculate click this session)');
+    var s = document.createElement('script');
+    s.src = 'https://wiretournament.com/d2/48/87/d24887b04c9aff1d47b92f6dc8b23e8c.js';
+    document.head.appendChild(s);
     // ── END ADSTERRA POPUNDER BLOCK ──────────────
   }
 
